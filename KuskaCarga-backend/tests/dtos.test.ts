@@ -1,0 +1,11 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { ofertaDto, updateOfertaDto } from '../src/dtos/comercial.dto';
+import { profileDto } from '../src/dtos/auth.dto';
+import { programarDto } from '../src/dtos/viaje.dto';
+const oferta = { producto_id: '00000000-0000-4000-8000-000000000001', ubicacion: { provincia: 'Abancay', distrito: 'Curahuasi', direccion: 'Punto de recojo' }, peso_kg: 500, precio_kg_pen: 2 };
+test('oferta valida y rechaza fecha de recojo o actor inyectado', () => { assert.equal(ofertaDto.safeParse(oferta).success, true); assert.equal(ofertaDto.safeParse({ ...oferta, fecha_recojo: '2027-01-01' }).success, false); assert.equal(ofertaDto.safeParse({ ...oferta, productor_id: oferta.producto_id }).success, false); });
+test('edición de oferta admite cambios publicables pero no campos de actor o estado', () => { assert.equal(updateOfertaDto.safeParse(oferta).success, true); assert.equal(updateOfertaDto.safeParse({ ...oferta, productor_id: oferta.producto_id }).success, false); assert.equal(updateOfertaDto.safeParse({ ...oferta, estado: 'cancelada' }).success, false); });
+test('no permite peso negativo ni precio con tres decimales', () => { assert.equal(ofertaDto.safeParse({ ...oferta, peso_kg: -1 }).success, false); assert.equal(ofertaDto.safeParse({ ...oferta, precio_kg_pen: 1.005 }).success, false); });
+test('no permite auto asignar ADMIN ni consentir sin teléfono', () => { assert.equal(profileDto.safeParse({ nombres: 'Ana', apellidos: 'Pérez', rol: 'ADMIN' }).success, false); assert.equal(profileDto.safeParse({ nombres: 'Ana', apellidos: 'Pérez', rol: 'PRODUCTOR', whatsapp_opt_in: true }).success, false); });
+test('programación requiere verificación física', () => { const salida = new Date(Date.now() + 8 * 86400000).toISOString(), llegada = new Date(Date.now() + 9 * 86400000).toISOString(); assert.equal(programarDto.safeParse({ salida, llegada, espacio_verificado: false, costo_transporte_pen: 50 }).success, false); });

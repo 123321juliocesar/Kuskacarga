@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate, requireRoles } from '../middlewares/auth.middleware';
+import { controller as c } from '../controllers/viaje.controller';
+import { authLimit, aiLimit } from '../middlewares/rate.middleware';
+export const router = Router();
+router.get('/viajes', authenticate, requireRoles(), c.get_viajes);
+router.get('/viajes/:id', authenticate, requireRoles(), c.get_viajes_id);
+router.post('/viajes', authenticate, requireRoles('ADMIN'), c.post_viajes);
+router.post('/viajes/:id/cargas', authenticate, requireRoles('ADMIN'), c.post_viajes_id_cargas);
+router.post('/viajes/:id/consolidar', authenticate, requireRoles('ADMIN'), c.post_viajes_id_consolidar);
+router.post('/viajes/:id/programar', authenticate, requireRoles('ADMIN'), c.post_viajes_id_programar);
+router.post('/viajes/:id/estado', authenticate, requireRoles('ADMIN'), c.post_viajes_id_estado);
+router.post('/cargas/:id/recojo', authenticate, requireRoles('TRANSPORTISTA', 'ADMIN'), c.post_cargas_id_recojo);

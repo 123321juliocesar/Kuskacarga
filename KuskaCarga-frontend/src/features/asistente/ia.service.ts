@@ -1,0 +1,1 @@
+import {get,post} from '../../shared/api/client';import type {Row} from '../../shared/types';export const iaService={interpret:(tipo:string,texto:string)=>post<Row>('/ia/interpretar',{tipo,texto}),history:()=>get<Row[]>('/ia/interpretaciones?limit=100'),reject:(id:string)=>post(`/ia/interpretaciones/${id}/rechazar`)};

@@ -1,0 +1,11 @@
+import type {Field,Column} from '../components/UI';import type {Row} from '../types';
+export const options=(rows:Row[],key='id',title='nombre')=>rows.map(r=>({value:String(r[key]),label:String(r[title]??r[key])}));
+export const select=(name:string,label:string,opts:{value:string;label:string}[]):Field=>({name,label,type:'select',options:opts});
+export const choices=(name:string,label:string,items:string[],initial?:string):Field=>({...select(name,label,items.map(value=>({value,label:value.replaceAll('_',' ')}))),initial});
+export const quantity=(name:string,label:string,required=true,step='0.001',min=step):Field=>({name,label,type:'number',step,min,required});
+export const timeField=(name:string,label:string,required=true):Field=>({name,label,type:'datetime-local',required,hint:'Hora de Perú (UTC−5)'});
+export const check=(name:string,label:string,required=false,initial='false'):Field=>({name,label,type:'checkbox',required,initial});
+export const locationFields:Field[]=[{name:'departamento',label:'Departamento',initial:'Apurímac'},{name:'provincia',label:'Provincia'},{name:'distrito',label:'Distrito'},{name:'direccion',label:'Dirección / punto de referencia',maxLength:250}];
+export const locationBody=(v:Record<string,string>)=>({departamento:v.departamento,provincia:v.provincia,distrito:v.distrito,direccion:v.direccion});
+export const col=(title:string,key:string):Column=>({title,cell:r=>String(r[key]??'—')});
+export const optNum=(v:string)=>v?Number(v):undefined;

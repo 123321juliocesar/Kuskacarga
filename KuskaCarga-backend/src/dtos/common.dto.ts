@@ -1,0 +1,12 @@
+import { z } from 'zod';
+export const uuid = z.string().uuid();
+export const text = (n = 150) => z.string().trim().min(1).max(n);
+export const date = z.string().datetime({ offset: true });
+export const future = date.refine(v => Date.parse(v) > Date.now(), 'Fecha futura requerida');
+export const weight = z.number().positive().max(999999999.999).refine(v => Math.abs(v * 1000 - Math.round(v * 1000)) < 0.0001, 'Máximo 3 decimales');
+export const money = z.number().nonnegative().max(9999999999.99).refine(v => Math.abs(v * 100 - Math.round(v * 100)) < 0.001, 'Máximo 2 decimales');
+export const price = money.refine(v => v > 0, 'Precio positivo');
+export const phone = z.string().regex(/^\+[1-9]\d{7,14}$/);
+export const empty = z.object({}).strict();
+export const pageDto = z.object({ limit: z.coerce.number().int().min(1).max(100).default(50), offset: z.coerce.number().int().min(0).max(100000).default(0) }).strict();
+export const locationDto = z.object({ departamento: text(80).default('Apurímac'), provincia: text(80), distrito: text(80), direccion: text(250), latitud: z.number().min(-90).max(90).nullable().optional(), longitud: z.number().min(-180).max(180).nullable().optional() }).strict().refine(v => (v.latitud == null) === (v.longitud == null), 'Ambas coordenadas o ninguna');

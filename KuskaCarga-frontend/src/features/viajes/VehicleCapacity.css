@@ -1,0 +1,24 @@
+.vehicle-capacity{display:grid;gap:5px;min-width:0}
+.vehicle-capacity__heading,.vehicle-capacity__weights{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vehicle-capacity__heading{font-size:11px;color:#66766e}
+.vehicle-capacity__heading strong{font-size:14px;color:#167044}
+.vehicle-capacity__truck{width:100%;min-width:70px}
+.vehicle-capacity__truck svg{display:block;width:100%;height:auto;overflow:visible}
+.vehicle-capacity__trailer,.vehicle-capacity__cab{fill:#e5ece8;stroke:#9eb6a7;stroke-width:1.3}
+.vehicle-capacity__trailer-outline{fill:none;stroke:#9eb6a7;stroke-width:1.3}
+.vehicle-capacity__fill{transition:width 700ms cubic-bezier(.2,.75,.3,1)}
+.vehicle-capacity__seams{fill:none;stroke:#c7d6cd;stroke-width:1;opacity:.72}
+.vehicle-capacity__motion{fill:none;stroke:#c7d3cc;stroke-width:2.2;stroke-linecap:round}
+.vehicle-capacity__window{fill:#f8faf8;stroke:#9eb6a7;stroke-width:1}
+.vehicle-capacity__chassis,.vehicle-capacity__wheel{fill:#50655a}
+.vehicle-capacity__hub{fill:#9eb2a6}
+.vehicle-capacity__hub-center{fill:#e5ece8}
+.vehicle-capacity__light{fill:#efc96b}
+.vehicle-capacity__weights{font-size:10px;color:#708178}
+.vehicle-capacity__ready{font-size:11px;color:#167044}
+.vehicle-capacity--compact{min-width:110px;gap:3px}
+.vehicle-capacity--compact .vehicle-capacity__heading{font-size:10px}
+.vehicle-capacity--compact .vehicle-capacity__heading strong{font-size:12px}
+.vehicle-capacity--compact .vehicle-capacity__weights{font-size:9px}
+.vehicle-capacity--compact .vehicle-capacity__ready{font-size:10px}
+@media(prefers-reduced-motion:reduce){.vehicle-capacity__fill{transition:none}}

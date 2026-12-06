@@ -1,0 +1,1 @@
+import {get,post} from '../../shared/api/client';import type {Row} from '../../shared/types';export const viajesService={list:()=>get<Row[]>('/viajes?limit=100'),detail:(id:string)=>get<Row>(`/viajes/${id}`),create:(b:unknown)=>post('/viajes',b),action:(id:string,action:string,b:unknown={})=>post(`/viajes/${id}/${action}`,b),pickup:(id:string)=>post(`/cargas/${id}/recojo`)};

@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { authenticate, requireRoles } from '../middlewares/auth.middleware';
+import { controller as c } from '../controllers/ia.controller';
+import { authLimit, aiLimit } from '../middlewares/rate.middleware';
+export const router = Router();
+router.post('/ia/interpretar', authenticate, requireRoles(), aiLimit, c.post_ia_interpretar);
+router.get('/ia/interpretaciones', authenticate, requireRoles(), c.get_ia_interpretaciones);
+router.post('/ia/interpretaciones/:id/rechazar', authenticate, requireRoles(), c.post_ia_interpretaciones_id_rechazar);
+router.get('/recomendaciones', authenticate, requireRoles(), c.get_recomendaciones);
+router.post('/recomendaciones/generar', authenticate, requireRoles('ADMIN'), aiLimit, c.post_recomendaciones_generar);
+router.post('/recomendaciones/:id/publicar', authenticate, requireRoles('ADMIN'), c.post_recomendaciones_id_publicar);

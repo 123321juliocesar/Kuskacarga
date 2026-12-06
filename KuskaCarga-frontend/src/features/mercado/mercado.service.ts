@@ -1,0 +1,1 @@
+import {get,post} from '../../shared/api/client';import type {Row} from '../../shared/types';export const mercadoService={stats:(kind:string)=>get<Row[]>(`/estadisticas/${kind}?limit=100`),recommendations:()=>get<Row[]>('/recomendaciones?limit=100'),generate:(b:unknown)=>post('/recomendaciones/generar',b),publish:(id:string)=>post(`/recomendaciones/${id}/publicar`)};

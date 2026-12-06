@@ -1,0 +1,1 @@
+import {get} from '../../shared/api/client';import type {Row} from '../../shared/types';export const dashboardService={summary:()=>get<Row>('/dashboard'),trips:()=>get<Row[]>('/viajes?limit=5'),notices:()=>get<Row[]>('/notificaciones?limit=4')};

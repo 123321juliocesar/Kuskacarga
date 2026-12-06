@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { router as auth } from './auth.routes';
+import { router as catalogo } from './catalogo.routes';
+import { router as comercial } from './comercial.routes';
+import { router as viaje } from './viaje.routes';
+import { router as notificacion } from './notificacion.routes';
+import { router as ia } from './ia.routes';
+import { router as estadistica } from './estadistica.routes';
+export const api = Router();
+api.use(auth);
+api.use(catalogo);
+api.use(comercial);
+api.use(viaje);
+api.use(notificacion);
+api.use(ia);
+api.use(estadistica);

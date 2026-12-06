@@ -1,0 +1,18 @@
+import { Router } from 'express';
+import { authenticate, requireRoles } from '../middlewares/auth.middleware';
+import { controller as c } from '../controllers/catalogo.controller';
+import { authLimit, aiLimit } from '../middlewares/rate.middleware';
+export const router = Router();
+router.get('/productos', authenticate, requireRoles(), c.get_productos);
+router.post('/productos', authenticate, requireRoles('ADMIN'), c.post_productos);
+router.get('/empresas', authenticate, requireRoles('COMPRADOR', 'ADMIN'), c.get_empresas);
+router.post('/empresas', authenticate, requireRoles('COMPRADOR'), c.post_empresas);
+router.post('/empresas/:id/aprobar', authenticate, requireRoles('ADMIN'), c.post_empresas_id_aprobar);
+router.get('/transportistas', authenticate, requireRoles('TRANSPORTISTA', 'ADMIN'), c.get_transportistas);
+router.post('/transportistas', authenticate, requireRoles('TRANSPORTISTA'), c.post_transportistas);
+router.post('/transportistas/:id/aprobar', authenticate, requireRoles('ADMIN'), c.post_transportistas_id_aprobar);
+router.get('/vehiculos', authenticate, requireRoles('TRANSPORTISTA', 'ADMIN'), c.get_vehiculos);
+router.post('/vehiculos', authenticate, requireRoles('TRANSPORTISTA'), c.post_vehiculos);
+router.post('/vehiculos/:id/aprobar', authenticate, requireRoles('ADMIN'), c.post_vehiculos_id_aprobar);
+router.get('/vehiculos/:id/disponibilidad', authenticate, requireRoles('TRANSPORTISTA', 'ADMIN'), c.get_vehiculos_id_disponibilidad);
+router.post('/vehiculos/:id/disponibilidad', authenticate, requireRoles('TRANSPORTISTA'), c.post_vehiculos_id_disponibilidad);

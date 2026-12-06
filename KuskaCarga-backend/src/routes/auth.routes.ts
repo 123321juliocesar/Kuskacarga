@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { authenticate, requireRoles } from '../middlewares/auth.middleware';
+import { controller as c } from '../controllers/auth.controller';
+import { authLimit, aiLimit } from '../middlewares/rate.middleware';
+export const router = Router();
+router.post('/auth/registro', authLimit, c.post_auth_registro);
+router.post('/auth/login', authLimit, c.post_auth_login);
+router.post('/auth/refresh', authLimit, c.post_auth_refresh);
+router.post('/auth/perfil', authenticate, c.post_auth_perfil);
+router.get('/auth/me', authenticate, c.get_auth_me);
+router.patch('/auth/contacto', authenticate, requireRoles(), c.patch_auth_contacto);

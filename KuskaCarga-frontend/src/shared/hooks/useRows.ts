@@ -1,0 +1,1 @@
+import {useAuth} from '../../features/auth/AuthContext';import {useResource} from './useResource';import type {Row} from '../types';export function useRows(key:string,loader:()=>Promise<Row[]>){const {role}=useAuth();return useResource(loader,`${key}:${role}`)}
